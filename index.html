@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Bangla Hub</title>
+    <style>
+        body { background:#000; color:#fff; text-align:center; font-family:sans-serif; padding:20px; }
+        .container { max-width:600px; margin:auto; }
+        .card { background:#1a1a1a; padding:15px; border-radius:10px; cursor:pointer; margin-top:20px; border:1px solid #e91e63; }
+        video { width:100%; display:none; margin-top:20px; border:2px solid #e91e63; border-radius:10px; }
+        h1 { color:#e91e63; }
+        .btn { background:#e91e63; color:#fff; border:none; padding:10px 20px; border-radius:5px; margin-top:10px; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>K-Bangla ড্রামা হাব</h1>
+        <video id="videoPlayer" controls></video>
+        <div id="dramaList">
+            <div class="card" onclick="startPlay('BAACAgUAAxkBAAMEZaaKHoQrq71z73n-TMiuwD6dzT8AAucgAAKxu0hV7_KnsOS0R6A6BA', 'কে-ড্রামা - এপিসোড ০১')">
+                <p>কে-ড্রামা - এপিসোড ০১</p>
+                <button class="btn">প্লে করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function startPlay(fileId, title) {
+            // তোমার Adsterra Smart Link এখানে বসাও (সিঙ্গেল কোটেশনের ভেতরে)
+            const adLink = "এখানে_তোমার_স্মার্ট_লিঙ্ক_পেস্ট_করো"; 
+            
+            // ১. নতুন ট্যাবে অ্যাড ওপেন হবে
+            window.open(adLink, '_blank');
+            
+            // ২. ভিডিও লোড হবে
+            const player = document.getElementById('videoPlayer');
+            try {
+                const response = await fetch(`/api/get-video?fileId=${fileId}`);
+                const data = await response.json();
+                if(data.url) {
+                    player.src = data.url;
+                    player.style.display = 'block';
+                    player.play();
+                } else {
+                    alert("ভিডিও লিঙ্ক পাওয়া যায়নি!");
+                }
+            } catch (err) {
+                alert("সার্ভার এরর!");
+            }
+        }
+    </script>
+</body>
+                  </html>
