@@ -3,52 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K-Bangla Hub</title>
+    <title>K-Bangla Premium</title>
     <style>
-        body { background:#000; color:#fff; text-align:center; font-family:sans-serif; padding:20px; }
-        .container { max-width:600px; margin:auto; }
-        .card { background:#1a1a1a; padding:15px; border-radius:10px; cursor:pointer; margin-top:20px; border:1px solid #e91e63; }
-        video { width:100%; display:none; margin-top:20px; border:2px solid #e91e63; border-radius:10px; }
-        h1 { color:#e91e63; }
-        .btn { background:#e91e63; color:#fff; border:none; padding:10px 20px; border-radius:5px; margin-top:10px; cursor:pointer; }
+        :root { --primary: #e91e63; --bg: #0a0a0a; --card: #161616; }
+        body { background: var(--bg); color: #fff; font-family: 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; }
+        
+        /* Header */
+        header { background: rgba(0,0,0,0.8); padding: 15px; text-align: center; border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100; }
+        h1 { margin: 0; color: var(--primary); font-size: 24px; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Banner */
+        .hero { width: 100%; height: 250px; background: linear-gradient(to bottom, transparent, var(--bg)), url('https://wallpapercave.com/wp/wp6576352.jpg'); background-size: cover; background-position: center; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; }
+
+        /* Video Section */
+        .video-box { max-width: 800px; margin: 20px auto; padding: 0 10px; display: none; }
+        video { width: 100%; border-radius: 12px; box-shadow: 0 0 20px rgba(233, 30, 99, 0.4); border: 1px solid #333; }
+        .close-btn { background: #333; color: #fff; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 10px; }
+
+        /* Grid Layout */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 20px; max-width: 1000px; margin: auto; }
+        .card { background: var(--card); border-radius: 12px; overflow: hidden; transition: 0.3s; border: 1px solid #222; position: relative; cursor: pointer; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-info { padding: 10px; text-align: left; }
+        .card-info p { margin: 0; font-size: 14px; font-weight: bold; }
+        .card-info span { color: #888; font-size: 12px; }
+        .play-icon { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 40px; color: var(--primary); opacity: 0; transition: 0.3s; }
+        .card:hover .play-icon { opacity: 1; }
+
+        /* Footer */
+        footer { padding: 30px; color: #555; font-size: 12px; text-align: center; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>K-Bangla ড্রামা হাব</h1>
-        <video id="videoPlayer" controls></video>
-        <div id="dramaList">
-            <div class="card" onclick="startPlay('BAACAgUAAxkBAAMEZaaKHoQrq71z73n-TMiuwD6dzT8AAucgAAKxu0hV7_KnsOS0R6A6BA', 'কে-ড্রামা - এপিসোড ০১')">
-                <p>কে-ড্রামা - এপিসোড ০১</p>
-                <button class="btn">প্লে করুন</button>
-            </div>
+
+    <header><h1>K-Bangla Hub</h1></header>
+
+    <div class="hero">
+        <div style="text-align: center;">
+            <h2 style="margin:0">বিং ওয়াচ আপনার প্রিয় ড্রামা</h2>
+            <p style="color:#ccc; font-size:14px">অ্যাড ফ্রি প্রিমিয়াম এক্সপেরিয়েন্স (শীঘ্রই)</p>
         </div>
     </div>
 
+    <div id="playerSection" class="video-box">
+        <button class="close-btn" onclick="closePlayer()">✕ বন্ধ করুন</button>
+        <video id="mainPlayer" controls poster="https://via.placeholder.com/800x450/000000/FFFFFF?text=Loading+Video..."></video>
+        <h3 id="currentTitle" style="color:var(--primary); margin-top:10px;"></h3>
+    </div>
+
+    <div class="grid">
+        <div class="card" onclick="playVideo('BAACAgUAAxkBAAMEZaaKHoQrq71z73n-TMiuwD6dzT8AAucgAAKxu0hV7_KnsOS0R6A6BA', 'The King: Eternal Monarch - Ep 01')">
+            <img src="https://m.media-amazon.com/images/M/MV5BNDcyMDY0OTctZTk5ZC00MWI4LWI2Y2ItNWI0ZDYxN2Y4YmI3XkEyXkFqcGdeQXVyMzE4MDkyNTA@._V1_.jpg" alt="Poster">
+            <div class="play-icon">▶</div>
+            <div class="card-info">
+                <p>এপিসোড ০১</p>
+                <span>বাংলা সাবটাইটেল</span>
+            </div>
+        </div>
+
+        </div>
+
+    <footer>&copy; 2026 K-Bangla Hub - All Rights Reserved</footer>
+
     <script>
-        async function startPlay(fileId, title) {
-            // তোমার Adsterra Smart Link এখানে বসাও (সিঙ্গেল কোটেশনের ভেতরে)
-            const adLink = "এখানে_তোমার_স্মার্ট_লিঙ্ক_পেস্ট_করো"; 
+        async function playVideo(fileId, title) {
+            // অ্যাড ওপেন করা
+            window.open('https://www.highrevenuenetwork.com/your_link_id', '_blank');
             
-            // ১. নতুন ট্যাবে অ্যাড ওপেন হবে
-            window.open(adLink, '_blank');
-            
-            // ২. ভিডিও লোড হবে
-            const player = document.getElementById('videoPlayer');
+            const section = document.getElementById('playerSection');
+            const player = document.getElementById('mainPlayer');
+            const titleText = document.getElementById('currentTitle');
+
             try {
                 const response = await fetch(`/api/get-video?fileId=${fileId}`);
                 const data = await response.json();
                 if(data.url) {
                     player.src = data.url;
-                    player.style.display = 'block';
+                    titleText.innerText = title;
+                    section.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                     player.play();
-                } else {
-                    alert("ভিডিও লিঙ্ক পাওয়া যায়নি!");
-                }
-            } catch (err) {
-                alert("সার্ভার এরর!");
-            }
+                } else { alert("লিঙ্ক কাজ করছে না!"); }
+            } catch (err) { alert("সার্ভার এরর!"); }
+        }
+
+        function closePlayer() {
+            document.getElementById('playerSection').style.display = 'none';
+            document.getElementById('mainPlayer').pause();
         }
     </script>
 </body>
-                  </html>
+</html>
